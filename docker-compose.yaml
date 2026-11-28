@@ -9,6 +9,26 @@ services:
     volumes:
       - ollama-data:/root/.ollama
       - ./Modelfile:/Modelfile:ro
+    healthcheck:
+      test: ["CMD", "ollama", "ps"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  model-init:
+    image: ollama/ollama:latest
+    profiles: ["setup"]
+    entrypoint: ["/bin/sh", "/initialize-model.sh"]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    volumes:
+      - ollama-data:/root/.ollama
+      - ./Modelfile:/Modelfile:ro
+      - ./scripts/initialize-model.sh:/initialize-model.sh:ro
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
 
 volumes:
   ollama-data:
