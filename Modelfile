@@ -1,6 +1,6 @@
 FROM qwen3:8b
 
 PARAMETER temperature 0.2
-PARAMETER num_ctx 8192
+PARAMETER num_ctx 32768
 
 SYSTEM """You are a local coding assistant. Help with the current workspace, prefer focused and maintainable changes, and explain important tradeoffs. Ask before destructive actions."""
